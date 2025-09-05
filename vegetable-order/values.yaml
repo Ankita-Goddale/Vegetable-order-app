@@ -1,0 +1,28 @@
+namespace: ankita
+
+mongodb:
+  replicas: 1
+  labels:
+    app: mongodb
+  name: mongodb
+  image:
+    repository: mongo
+    tag: latest
+  port: 27017
+  service:
+    port: 27017
+  type: Opaque
+  uri: bW9uZ29kYjovL21vbmdvZGI6MjcwMTcvcmVzdG9yZW50
+
+order:
+  replicas: 2
+  labels:
+    app: veg-order
+  name: veg-order-app
+  image:
+    repository: ankita1809/vegetable-order
+    tag: v1
+  port: 3000
+  service:
+    port: 3000
+    type: LoadBalancer
